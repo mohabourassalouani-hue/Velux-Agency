@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velux Agency</title>
+<meta name="description" content="Velux Agency — estrategia, contenido y publicidad digital para marcas que ya tienen algo que contar. Trabajamos con pocos clientes, medimos todo y sin permanencias.">
+<meta name="theme-color" content="#0C1013">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,300..600&display=swap">
+<style>
+/* ── Tokens ────────────────────────────────────────────────────────────── */
+:root{
+  --bg:#EFF1F2; --surface:#FFFFFF; --surface-2:#F6F8F9;
+  --line:#DCE0E3; --line-2:#C3CACF;
+  --text:#101519; --text-2:#454F58; --text-3:#78838C;
+  --accent:#8F6415; --accent-soft:#E3B24A; --glow:227,178,74;
+  --btn-bg:#101519; --btn-fg:#F7F7F5;
+  --shadow:0 1px 2px rgba(16,21,25,.05), 0 18px 40px -22px rgba(16,21,25,.28);
+  --maxw:1220px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C1013; --surface:#131A1F; --surface-2:#182027;
+    --line:#232C33; --line-2:#38454E;
+    --text:#E8ECEE; --text-2:#A9B4BC; --text-3:#7B868E;
+    --accent:#E3B24A; --accent-soft:#E3B24A; --glow:227,178,74;
+    --btn-bg:#F2F1EC; --btn-fg:#0C1013;
+    --shadow:0 1px 2px rgba(0,0,0,.45), 0 24px 60px -28px rgba(0,0,0,.75);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C1013; --surface:#131A1F; --surface-2:#182027;
+  --line:#232C33; --line-2:#38454E;
+  --text:#E8ECEE; --text-2:#A9B4BC; --text-3:#7B868E;
+  --accent:#E3B24A; --accent-soft:#E3B24A; --glow:227,178,74;
+  --btn-bg:#F2F1EC; --btn-fg:#0C1013;
+  --shadow:0 1px 2px rgba(0,0,0,.45), 0 24px 60px -28px rgba(0,0,0,.75);
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:"Newsreader",Georgia,"Times New Roman",serif;
+  font-size:1.0625rem; line-height:1.72; font-weight:380;
+  font-optical-sizing:auto; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.font-display{
+  font-family:"Archivo","Helvetica Neue",Arial,sans-serif;
+  font-weight:600; font-variation-settings:"wdth" 112;
+  letter-spacing:-.022em; line-height:1.06; text-wrap:balance; margin:0;
+}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+::selection{background:rgba(var(--glow),.35); color:var(--text)}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+html{scroll-behavior:smooth; scroll-padding-top:6rem}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+.wrap{width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:clamp(1.25rem,4vw,3rem)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; font-weight:500}
+.measure{max-width:60ch}
+.muted{color:var(--text-2)}
+
+/* ── Header ────────────────────────────────────────────────────────────── */
+.site-head{
+  position:sticky; top:0; z-index:60;
+  background:color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter:saturate(140%) blur(12px);
+  border-bottom:1px solid transparent; transition:border-color .3s ease, background .3s ease;
+}
+.site-head[data-stuck="true"]{border-bottom-color:var(--line)}
+.head-in{display:flex; align-items:center; justify-content:space-between; gap:1.5rem; height:4.5rem}
+.brand{display:flex; align-items:center; gap:.7rem; text-decoration:none; flex:0 0 auto}
+.brand .mark{width:26px; height:26px; flex:0 0 auto}
+.brand-name{font-family:"Archivo",sans-serif; font-weight:600; font-variation-settings:"wdth" 118;
+  letter-spacing:.02em; font-size:1.02rem}
+.brand-name span{color:var(--text-3); font-weight:500}
+.nav{display:none; gap:2rem; align-items:center}
+@media (min-width:940px){ .nav{display:flex} }
+.nav a{
+  font-family:"Archivo",sans-serif; font-size:.875rem; font-weight:500; letter-spacing:.004em;
+  text-decoration:none; color:var(--text-2); padding-block:.4rem; position:relative;
+}
+.nav a::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
+  background:var(--accent-soft); transform:scaleX(0); transform-origin:left; transition:transform .28s ease;
+}
+.nav a:hover{color:var(--text)}
+.nav a:hover::after{transform:scaleX(1)}
+
+.btn{
+  display:inline-flex; align-items:center; gap:.55rem; justify-content:center;
+  font-family:"Archivo",sans-serif; font-size:.875rem; font-weight:600; letter-spacing:.005em;
+  text-decoration:none; border-radius:2px; padding:.72rem 1.15rem; border:1px solid transparent;
+  cursor:pointer; transition:transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+}
+.btn-solid{background:var(--btn-bg); color:var(--btn-fg)}
+.btn-solid:hover{transform:translateY(-1px)}
+.btn-ghost{background:transparent; color:var(--text); border-color:var(--line-2)}
+.btn-ghost:hover{border-color:var(--text); transform:translateY(-1px)}
+.btn-lg{padding:.95rem 1.6rem; font-size:.95rem}
+@media (prefers-reduced-motion: reduce){ .btn:hover{transform:none} }
+
+.menu-btn{display:inline-flex; background:none; border:1px solid var(--line-2); border-radius:2px;
+  color:var(--text); padding:.55rem .8rem; cursor:pointer; font-family:"IBM Plex Mono",monospace;
+  font-size:.7rem; letter-spacing:.14em; text-transform:uppercase}
+@media (min-width:940px){ .menu-btn{display:none} }
+.mobile-nav{display:none; border-top:1px solid var(--line); padding:1rem 0 1.6rem}
+.mobile-nav[data-open="true"]{display:block}
+@media (min-width:940px){ .mobile-nav{display:none !important} }
+.mobile-nav ul{list-style:none; margin:0; padding:0; display:grid; gap:.15rem}
+.mobile-nav a{display:block; padding:.7rem 0; text-decoration:none; color:var(--text);
+  font-family:"Archivo",sans-serif; font-weight:500; font-size:1.05rem; border-bottom:1px solid var(--line)}
+
+/* ── Hero ──────────────────────────────────────────────────────────────── */
+.hero{position:relative; overflow:hidden; border-bottom:1px solid var(--line)}
+.hero-in{position:relative; z-index:2; padding-block:clamp(4.5rem,11vw,9rem) clamp(3.5rem,8vw,6.5rem)}
+.eyebrow{display:flex; align-items:center; gap:.7rem; color:var(--text-3); margin-bottom:2rem}
+.eyebrow::before{content:""; width:2.2rem; height:1px; background:var(--line-2)}
+h1{font-size:clamp(2.6rem,7.4vw,5.25rem); font-variation-settings:"wdth" 108; letter-spacing:-.03em}
+h1 em{font-style:normal; color:var(--text-2)}
+.hero-sub{margin-top:1.9rem; font-size:clamp(1.06rem,1.6vw,1.3rem); color:var(--text-2); max-width:52ch}
+.hero-cta{display:flex; flex-wrap:wrap; gap:.8rem; margin-top:2.6rem}
+.hero-note{
+  margin-top:2.8rem; padding-top:1.4rem; border-top:1px solid var(--line);
+  max-width:56ch; color:var(--text-2); font-size:.98rem;
+}
+.hero-note strong{color:var(--text); font-weight:500}
+
+/* tragaluz en perspectiva */
+.skylight{position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden}
+.skylight .pane{
+  position:absolute; top:-24vh; right:-14vw; width:min(74vw,900px); aspect-ratio:5/4;
+  transform:perspective(1100px) rotateX(56deg) rotateZ(-26deg);
+  border:1px solid rgba(var(--glow),.42);
+  background:
+    linear-gradient(150deg, rgba(var(--glow),.20), rgba(var(--glow),.03) 62%);
+}
+.skylight .pane::before,.skylight .pane::after{
+  content:""; position:absolute; background:rgba(var(--glow),.34);
+}
+.skylight .pane::before{left:50%; top:0; bottom:0; width:1px}
+.skylight .pane::after{top:50%; left:0; right:0; height:1px}
+.skylight .beam{
+  position:absolute; top:-40%; left:46%; width:46vw; height:170%;
+  transform:rotate(17deg);
+  background:linear-gradient(90deg, rgba(var(--glow),0), rgba(var(--glow),.16) 45%, rgba(var(--glow),0));
+  filter:blur(38px); animation:drift 22s ease-in-out infinite alternate;
+}
+@keyframes drift{ from{transform:rotate(17deg) translateX(-3vw)} to{transform:rotate(14deg) translateX(4vw)} }
+@media (prefers-reduced-motion: reduce){ .skylight .beam{animation:none} }
+@media (max-width:640px){ .skylight .pane{top:-14vh; right:-30vw; width:120vw} }
+
+/* ── Banda de compromisos ──────────────────────────────────────────────── */
+.band{border-bottom:1px solid var(--line); background:var(--surface-2)}
+.band-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:860px){ .band-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.band-item{padding:2.1rem 1.4rem 2.1rem 0; border-top:1px solid transparent}
+@media (min-width:860px){
+  .band-item + .band-item{border-left:1px solid var(--line); padding-left:2rem}
+}
+@media (max-width:859px){
+  .band-item:nth-child(even){border-left:1px solid var(--line); padding-left:1.4rem}
+  .band-item:nth-child(n+3){border-top:1px solid var(--line)}
+}
+.band-num{font-family:"Archivo",sans-serif; font-weight:600; font-variation-settings:"wdth" 118;
+  font-size:clamp(1.9rem,3.4vw,2.6rem); letter-spacing:-.03em; font-variant-numeric:tabular-nums;
+  display:block; line-height:1}
+.band-item p{margin-top:.6rem; color:var(--text-2); font-size:.95rem; line-height:1.5; max-width:24ch}
+
+/* ── Secciones editoriales ─────────────────────────────────────────────── */
+.sec{border-bottom:1px solid var(--line); padding-block:clamp(3.5rem,8vw,6.5rem)}
+.sec-grid{display:grid; gap:2.2rem; grid-template-columns:minmax(0,1fr)}
+@media (min-width:960px){
+  .sec-grid{grid-template-columns:14rem minmax(0,1fr); gap:clamp(2.5rem,6vw,5.5rem)}
+  .sec-label{position:sticky; top:7rem; align-self:start}
+}
+.sec-label .mono{color:var(--text-3); display:block}
+.sec-label h2{margin-top:.9rem; font-size:clamp(1.6rem,2.2vw,2rem)}
+.sec-label .lead{margin-top:1rem; color:var(--text-2); font-size:.98rem}
+.sec-intro{font-size:clamp(1.25rem,2.4vw,1.75rem); line-height:1.42; letter-spacing:-.012em;
+  max-width:34ch; color:var(--text)}
+
+/* Servicios */
+.cards{display:grid; gap:1px; background:var(--line); border:1px solid var(--line)}
+@media (min-width:760px){ .cards{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.card{background:var(--surface); padding:clamp(1.6rem,3vw,2.3rem); transition:background .25s ease}
+.card:hover{background:var(--surface-2)}
+.card-idx{color:var(--text-3); display:block}
+.card h3{margin-top:1rem; font-size:1.3rem; letter-spacing:-.018em}
+.card p{margin-top:.85rem; color:var(--text-2); font-size:1rem}
+.card ul{margin:1.25rem 0 0; padding:0; list-style:none; display:grid; gap:.45rem}
+.card li{position:relative; padding-left:1.15rem; font-size:.95rem; color:var(--text-2); line-height:1.5}
+.card li::before{content:""; position:absolute; left:0; top:.72em; width:.42rem; height:1px; background:var(--accent-soft)}
+
+/* Método */
+.steps{display:grid; gap:0; border-top:1px solid var(--line)}
+.step{display:grid; gap:.6rem 2rem; grid-template-columns:minmax(0,1fr);
+  padding-block:1.9rem; border-bottom:1px solid var(--line)}
+@media (min-width:700px){ .step{grid-template-columns:3.5rem 13rem minmax(0,1fr); align-items:start} }
+.step-n{font-family:"IBM Plex Mono",monospace; font-size:.85rem; color:var(--accent);
+  font-variant-numeric:tabular-nums; padding-top:.28rem}
+.step h3{font-size:1.18rem; letter-spacing:-.015em}
+.step .when{display:block; margin-top:.4rem; color:var(--text-3); font-size:.82rem;
+  font-family:"IBM Plex Mono",monospace; letter-spacing:.04em}
+.step p{color:var(--text-2); font-size:1rem}
+.step .out{display:block; margin-top:.7rem; color:var(--text-3); font-size:.92rem}
+.step .out b{color:var(--text-2); font-weight:500}
+
+/* Manifiesto */
+.quote{
+  font-family:"Archivo",sans-serif; font-weight:600; font-variation-settings:"wdth" 106;
+  font-size:clamp(2rem,5vw,3.4rem); line-height:1.08; letter-spacing:-.032em; text-wrap:balance;
+}
+.quote::first-line{color:var(--text)}
+.manifesto-body{margin-top:2rem; display:grid; gap:1.15rem; max-width:62ch; color:var(--text-2); font-size:1.06rem}
+.manifesto-body strong{color:var(--text); font-weight:500}
+.principles{margin-top:3rem; display:grid; gap:1px; background:var(--line); border:1px solid var(--line)}
+@media (min-width:700px){ .principles{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.principle{background:var(--surface); padding:1.5rem 1.6rem}
+.principle h4{font-size:1.02rem; letter-spacing:-.012em}
+.principle p{margin-top:.5rem; color:var(--text-2); font-size:.95rem; line-height:1.55}
+
+/* FAQ */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{
+  list-style:none; cursor:pointer; padding:1.35rem 2.5rem 1.35rem 0; position:relative;
+  font-family:"Archivo",sans-serif; font-weight:500; font-size:1.06rem; letter-spacing:-.01em;
+  color:var(--text); transition:color .2s ease;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--accent)}
+.faq summary::after{
+  content:""; position:absolute; right:.35rem; top:calc(1.35rem + .62em); width:.72rem; height:1px;
+  background:currentColor;
+}
+.faq summary::before{
+  content:""; position:absolute; right:.35rem; top:calc(1.35rem + .62em); width:.72rem; height:1px;
+  background:currentColor; transform:rotate(90deg); transition:transform .25s ease;
+}
+.faq details[open] summary::before{transform:rotate(0deg)}
+.faq .answer{padding:0 0 1.5rem; color:var(--text-2); max-width:62ch}
+.faq .answer p + p{margin-top:.8rem}
+
+/* Contacto */
+.contact-grid{display:grid; gap:2.5rem}
+@media (min-width:820px){ .contact-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:clamp(2.5rem,5vw,4.5rem)} }
+.form{display:grid; gap:1.1rem}
+.field{display:grid; gap:.45rem}
+.field label{font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--text-3)}
+.field input,.field select,.field textarea{
+  font-family:"Newsreader",Georgia,serif; font-size:1rem; color:var(--text);
+  background:var(--surface); border:1px solid var(--line-2); border-radius:2px;
+  padding:.8rem .9rem; width:100%; transition:border-color .2s ease;
+}
+.field textarea{min-height:8.5rem; resize:vertical; line-height:1.6}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:var(--text-3)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent); outline:none}
+.form-row{display:grid; gap:1.1rem}
+@media (min-width:560px){ .form-row{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.form-foot{display:flex; flex-wrap:wrap; align-items:center; gap:1rem; margin-top:.4rem}
+.form-foot .mono{color:var(--text-3); text-transform:none; letter-spacing:.02em; font-size:.8rem}
+.form-status{font-size:.95rem; color:var(--text-2); min-height:1.4em}
+.form-status a{color:var(--accent)}
+
+.contact-aside{display:grid; gap:1.6rem; align-content:start}
+.contact-card{border:1px solid var(--line); background:var(--surface); padding:1.6rem}
+.contact-card h3{font-size:1.05rem}
+.contact-card .rows{margin-top:1.1rem; display:grid; gap:.9rem}
+.contact-card .row{display:grid; gap:.15rem}
+.contact-card .row span{color:var(--text-3)}
+.contact-card .row a,.contact-card .row p{color:var(--text); text-decoration:none; font-size:1.02rem}
+.contact-card .row a:hover{color:var(--accent)}
+.checklist{list-style:none; margin:0; padding:0; display:grid; gap:.7rem}
+.checklist li{position:relative; padding-left:1.4rem; color:var(--text-2); font-size:.98rem; line-height:1.55}
+.checklist li::before{content:""; position:absolute; left:0; top:.62em; width:.7rem; height:1px; background:var(--accent-soft)}
+
+/* Footer */
+.site-foot{padding-block:3rem 2.5rem}
+.foot-top{display:flex; flex-wrap:wrap; gap:1.5rem; justify-content:space-between; align-items:flex-end}
+.foot-claim{font-family:"Archivo",sans-serif; font-weight:600; font-variation-settings:"wdth" 110;
+  font-size:clamp(1.4rem,3vw,2rem); letter-spacing:-.025em; max-width:20ch}
+.foot-links{display:flex; flex-wrap:wrap; gap:1.4rem}
+.foot-links a{font-family:"Archivo",sans-serif; font-size:.85rem; color:var(--text-2); text-decoration:none}
+.foot-links a:hover{color:var(--text)}
+.foot-bottom{margin-top:2.5rem; padding-top:1.3rem; border-top:1px solid var(--line);
+  display:flex; flex-wrap:wrap; gap:.8rem; justify-content:space-between; color:var(--text-3)}
+
+/* Reveal */
+.js .reveal{opacity:0; transform:translateY(16px)}
+.js .reveal.in{opacity:1; transform:none; transition:opacity .7s cubic-bezier(.2,.6,.2,1), transform .7s cubic-bezier(.2,.6,.2,1)}
+@media (prefers-reduced-motion: reduce){
+  .js .reveal{opacity:1; transform:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<header class="site-head" id="top">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="Velux Agency, inicio">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M2.6 20.4 12 3.2l9.4 17.2H2.6Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M12 3.2v17.2M6 14.6h12" stroke="currentColor" stroke-width="1.2" opacity=".45"/>
+      </svg>
+      <span class="brand-name">Velux <span>Agency</span></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#metodo">Método</a>
+      <a href="#criterio">Criterio</a>
+      <a href="#preguntas">Preguntas</a>
+      <a class="btn btn-solid" href="#contacto">Hablemos</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav">Menú</button>
+  </div>
+  <div class="wrap"><div class="mobile-nav" id="mobileNav" data-open="false">
+    <ul>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#metodo">Método</a></li>
+      <li><a href="#criterio">Criterio</a></li>
+      <li><a href="#preguntas">Preguntas</a></li>
+      <li><a href="#contacto">Hablemos</a></li>
+    </ul>
+  </div></div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="skylight" aria-hidden="true"><div class="pane"></div><div class="beam"></div></div>
+    <div class="wrap hero-in">
+      <p class="mono eyebrow">Estrategia · Contenido · Publicidad digital</p>
+      <h1>Damos luz a marcas que ya tienen <em>algo que contar.</em></h1>
+      <p class="hero-sub">Velux Agency es un equipo pequeño de social media marketing. Trabajamos con pocas cuentas a la vez, medimos todo lo que publicamos y te enseñamos los números aunque no nos favorezcan.</p>
+      <div class="hero-cta">
+        <a class="btn btn-solid btn-lg" href="#metodo">Cómo trabajamos</a>
+        <a class="btn btn-ghost btn-lg" href="#contacto">Pedir un diagnóstico</a>
+      </div>
+      <p class="hero-note"><strong>Aquí no te vamos a vender nada.</strong> La primera conversación es un diagnóstico: revisamos tus cuentas, te decimos qué está funcionando y qué no, y sales con un plan. Lo uses con nosotros o por tu cuenta.</p>
+    </div>
+  </section>
+
+  <!-- COMPROMISOS -->
+  <section class="band" aria-label="Cómo operamos">
+    <div class="wrap band-grid">
+      <div class="band-item"><span class="band-num">5</span><p>Cuentas activas como máximo. Cuando se llenan, hay lista de espera.</p></div>
+      <div class="band-item"><span class="band-num">7 d</span><p>Cadencia de informe. Los mismos indicadores, cada semana.</p></div>
+      <div class="band-item"><span class="band-num">0</span><p>Meses de permanencia. Te quedas si el trabajo lo justifica.</p></div>
+      <div class="band-item"><span class="band-num">48 h</span><p>Tiempo máximo de respuesta en días laborables.</p></div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="sec" id="servicios">
+    <div class="wrap sec-grid">
+      <div class="sec-label reveal">
+        <span class="mono">01 — Servicios</span>
+        <h2>Lo que hacemos</h2>
+        <p class="lead">Cuatro áreas que funcionan mejor juntas que por separado. Puedes contratar solo una; te diremos qué esperar de ella sola.</p>
+      </div>
+      <div class="reveal">
+        <p class="sec-intro">No vendemos paquetes cerrados. Definimos el alcance después de mirar tus datos.</p>
+        <div class="cards" style="margin-top:2.4rem">
+          <article class="card">
+            <span class="mono card-idx">Estrategia</span>
+            <h3>Posicionamiento y plan</h3>
+            <p>Antes de publicar nada: a quién le hablas, por qué debería importarle y cómo sabremos si funciona.</p>
+            <ul>
+              <li>Auditoría de marca, canales y competencia</li>
+              <li>Propuesta de valor y arquitectura de mensajes</li>
+              <li>Objetivos e indicadores acordados por escrito</li>
+              <li>Plan de contenidos trimestral</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="mono card-idx">Contenido</span>
+            <h3>Producción y redes</h3>
+            <p>Instagram, TikTok, LinkedIn y YouTube. Del guion a la publicación, con un calendario que puedes ver en cualquier momento.</p>
+            <ul>
+              <li>Guiones, grabación y edición en vertical</li>
+              <li>Diseño de piezas y plantillas de marca</li>
+              <li>Calendario, publicación y comunidad</li>
+              <li>Banco de contenido reutilizable</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="mono card-idx">Paid media</span>
+            <h3>Publicidad de pago</h3>
+            <p>Meta, TikTok y Google Ads. Empezamos con presupuestos pequeños y escalamos solo lo que demuestra rentabilidad.</p>
+            <ul>
+              <li>Estructura de campañas y públicos</li>
+              <li>Creatividades pensadas para testear, no para gustar</li>
+              <li>Medición de conversiones y atribución</li>
+              <li>Control de coste por lead y por venta</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="mono card-idx">Captación</span>
+            <h3>Embudos y seguimiento</h3>
+            <p>Que el interés no se pierda entre el clic y la venta. Montamos el camino y lo dejamos documentado.</p>
+            <ul>
+              <li>Landing pages y formularios</li>
+              <li>Secuencias de email y WhatsApp</li>
+              <li>CRM, etiquetado y estados del lead</li>
+              <li>Panel único de resultados</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTODO -->
+  <section class="sec" id="metodo">
+    <div class="wrap sec-grid">
+      <div class="sec-label reveal">
+        <span class="mono">02 — Método</span>
+        <h2>Cómo trabajamos</h2>
+        <p class="lead">Cuatro fases en orden. Cada una tiene un entregable concreto, y ninguna empieza sin que apruebes la anterior.</p>
+      </div>
+      <div class="reveal">
+        <div class="steps">
+          <article class="step">
+            <span class="step-n">01</span>
+            <div><h3>Diagnóstico</h3><span class="when">Semana 0 · Sin coste</span></div>
+            <div>
+              <p>Miramos tus cuentas, tus anuncios, tus datos de venta y a tres competidores. Una llamada de 30 minutos para entender el negocio, no para presentarte una oferta.</p>
+              <span class="out"><b>Te llevas:</b> un documento con lo que funciona, lo que no y por dónde empezaríamos nosotros.</span>
+            </div>
+          </article>
+          <article class="step">
+            <span class="step-n">02</span>
+            <div><h3>Estrategia</h3><span class="when">Semanas 1–2</span></div>
+            <div>
+              <p>Objetivos medibles, público, mensajes, canales, calendario y reparto de presupuesto. Lo revisamos contigo y lo cerramos antes de producir una sola pieza.</p>
+              <span class="out"><b>Te llevas:</b> plan trimestral con indicadores, responsables y fechas.</span>
+            </div>
+          </article>
+          <article class="step">
+            <span class="step-n">03</span>
+            <div><h3>Ejecución</h3><span class="when">Desde la semana 3</span></div>
+            <div>
+              <p>Producción, publicación y campañas. Un único interlocutor y un canal compartido donde ves el trabajo antes de que salga.</p>
+              <span class="out"><b>Te llevas:</b> contenido publicado, campañas activas y todo el material en tus carpetas.</span>
+            </div>
+          </article>
+          <article class="step">
+            <span class="step-n">04</span>
+            <div><h3>Medición e iteración</h3><span class="when">Cada semana</span></div>
+            <div>
+              <p>Informe semanal con los indicadores que acordamos y una llamada al mes para decidir. Lo que no rinde se corta pronto; lo que funciona se repite hasta que deje de hacerlo.</p>
+              <span class="out"><b>Te llevas:</b> panel abierto 24/7 y un histórico que sigue siendo tuyo si te vas.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRITERIO -->
+  <section class="sec" id="criterio">
+    <div class="wrap sec-grid">
+      <div class="sec-label reveal">
+        <span class="mono">03 — Criterio</span>
+        <h2>Nuestra forma de entenderlo</h2>
+        <p class="lead">Cómo tratamos a quien nos escribe, antes incluso de ser cliente.</p>
+      </div>
+      <div class="reveal">
+        <p class="quote">No intentamos venderte nada.</p>
+        <div class="manifesto-body">
+          <p>El sector está lleno de llamadas de 45 minutos diseñadas para cerrar. Nosotros hacemos lo contrario: te preguntamos por tus márgenes, tu capacidad de atender más clientes y lo que ya has probado. <strong>Si el problema no es de marketing, te lo decimos</strong> y no cobramos por haberlo mirado.</p>
+          <p>Tampoco prometemos cifras que no controlamos. Podemos comprometernos con el trabajo, la frecuencia y la calidad; los resultados dependen también de tu producto, tu precio y tu equipo comercial. Preferimos empezar con expectativas incómodas que terminar con una relación rota a los tres meses.</p>
+          <p><strong>Trabajamos con pocas marcas a la vez</strong> porque es la única manera de que el trabajo se parezca a lo que enseñamos en la propuesta.</p>
+        </div>
+        <div class="principles">
+          <div class="principle"><h4>Datos antes que opiniones</h4><p>Si no podemos medirlo, lo decimos en vez de atribuirnos el mérito. Los informes incluyen lo que salió mal.</p></div>
+          <div class="principle"><h4>Sin permanencias</h4><p>Contrato mensual y 30 días de preaviso. Te quedas porque los números lo justifican, no porque hayas firmado.</p></div>
+          <div class="principle"><h4>Todo es tuyo</h4><p>Cuentas publicitarias, píxeles, dominios, creatividades y accesos van a tu nombre desde el primer día.</p></div>
+          <div class="principle"><h4>Sabemos decir que no</h4><p>Rechazamos proyectos cuando no encajan o cuando otro proveedor lo haría mejor. Y decimos quién.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS -->
+  <section class="sec" id="preguntas">
+    <div class="wrap sec-grid">
+      <div class="sec-label reveal">
+        <span class="mono">04 — Preguntas</span>
+        <h2>Lo que suelen preguntarnos</h2>
+        <p class="lead">Respuestas completas, sin reservarnos la parte incómoda para la llamada.</p>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>¿Cuánto cuesta?</summary>
+          <div class="answer">
+            <p>No publicamos tarifas cerradas porque el trabajo de una marca local y el de un e-commerce con catálogo no se parecen en nada. Lo que sí es fijo: después del diagnóstico recibes una propuesta con alcance detallado, plazos y una cuota mensual cerrada.</p>
+            <p>Sin costes ocultos ni porcentajes sobre la inversión publicitaria. La inversión en anuncios la pagas tú directamente a la plataforma y es siempre tuya.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿Hay permanencia?</summary>
+          <div class="answer">
+            <p>No. Contrato mensual con 30 días de preaviso. Sí te pedimos que cuentes con tres meses para juzgar el trabajo: antes de eso los datos no dan para concluir gran cosa, sobre todo en orgánico.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿En cuánto tiempo se ven resultados?</summary>
+          <div class="answer">
+            <p>En publicidad de pago hay señales útiles en dos o tres semanas: coste por lead, ratio de conversión, qué creatividad aguanta. Eso no es rentabilidad todavía, es aprendizaje.</p>
+            <p>En contenido orgánico, entre 60 y 90 días para ver una tendencia sostenida. Quien te prometa viralidad en dos semanas está vendiendo suerte.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿Con qué tipo de negocios trabajáis?</summary>
+          <div class="answer">
+            <p>Sobre todo servicios profesionales, formación, salud y estética, hostelería y e-commerce de marca propia. El requisito real no es el sector: es que haya un producto que ya funcione y margen suficiente para invertir en captación.</p>
+            <p>Si no hemos trabajado antes en tu sector, te lo diremos antes de firmar.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿Quién hace el trabajo?</summary>
+          <div class="answer">
+            <p>El mismo equipo que ves en la llamada. La estrategia y las campañas no se subcontratan. En producción audiovisual puntual sí colaboramos con especialistas, y te decimos con quién.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿Necesito salir en cámara?</summary>
+          <div class="answer">
+            <p>No es imprescindible. Hay formatos que funcionan sin rostro: producto, proceso, resultados, casos de clientes. Dicho esto, en servicios profesionales la cara del responsable suele rendir bastante más, y te lo plantearemos.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿Qué necesitáis de mí?</summary>
+          <div class="answer">
+            <p>Accesos a cuentas y datos, una persona de contacto que pueda aprobar cosas, y aproximadamente una hora al mes de tu tiempo para la llamada de revisión. Si hay grabación con vosotros, una media jornada al mes.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="sec" id="contacto">
+    <div class="wrap sec-grid">
+      <div class="sec-label reveal">
+        <span class="mono">05 — Contacto</span>
+        <h2>Cuéntanos dónde estás</h2>
+        <p class="lead">Escríbenos con dos frases sobre tu negocio. Con eso ya podemos decirte si tiene sentido hablar.</p>
+      </div>
+      <div class="contact-grid reveal">
+        <form class="form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="nombre">Nombre</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="empresa">Empresa</label>
+              <input id="empresa" name="empresa" type="text" autocomplete="organization">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="interes">Qué te interesa</label>
+              <select id="interes" name="interes">
+                <option>Aún no lo tengo claro</option>
+                <option>Estrategia y posicionamiento</option>
+                <option>Contenido y redes</option>
+                <option>Publicidad de pago</option>
+                <option>Embudos y captación</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="mensaje">Qué te gustaría cambiar</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Dónde estáis ahora y qué habéis probado ya." required></textarea>
+          </div>
+          <div class="form-foot">
+            <button class="btn btn-solid btn-lg" type="submit">Enviar mensaje</button>
+            <span class="mono">Respuesta en menos de 48 h laborables.</span>
+          </div>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="contact-aside">
+          <div class="contact-card">
+            <h3>Directo, sin formulario</h3>
+            <div class="rows">
+              <div class="row"><span class="mono">Email</span><a href="mailto:hola@veluxagency.com">hola@veluxagency.com</a></div>
+              <div class="row"><span class="mono">Teléfono</span><a href="tel:+34600000000">+34 600 000 000</a></div>
+              <div class="row"><span class="mono">Horario</span><p>Lunes a viernes, 9:00–18:00 (CET)</p></div>
+            </div>
+          </div>
+          <div>
+            <p class="mono" style="color:var(--text-3); margin-bottom:1rem">Qué pasa después</p>
+            <ul class="checklist">
+              <li>Leemos tu mensaje y miramos tus cuentas por nuestra cuenta, antes de contestarte.</li>
+              <li>Te proponemos 30 minutos de diagnóstico, sin coste y sin presentación de ventas.</li>
+              <li>Si vemos encaje, recibes propuesta con alcance y precio en 3 días laborables.</li>
+              <li>Si no lo vemos, te lo decimos con el motivo y con lo que haríamos en tu lugar.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Pocas marcas, mucha luz sobre cada una.</p>
+      <nav class="foot-links" aria-label="Pie de página">
+        <a href="#servicios">Servicios</a>
+        <a href="#metodo">Método</a>
+        <a href="#criterio">Criterio</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span class="mono">© <span id="year">2026</span> Velux Agency</span>
+      <span class="mono">Aviso legal · Privacidad · Cookies</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var head = document.querySelector('.site-head');
+  var onScroll = function(){ head.setAttribute('data-stuck', window.scrollY > 8 ? 'true' : 'false'); };
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  var btn = document.getElementById('menuBtn'), panel = document.getElementById('mobileNav');
+  btn.addEventListener('click', function(){
+    var open = panel.getAttribute('data-open') === 'true';
+    panel.setAttribute('data-open', String(!open));
+    btn.setAttribute('aria-expanded', String(!open));
+    btn.textContent = !open ? 'Cerrar' : 'Menú';
+  });
+  panel.addEventListener('click', function(e){
+    if (e.target.tagName === 'A'){ panel.setAttribute('data-open','false'); btn.setAttribute('aria-expanded','false'); btn.textContent='Menú'; }
+  });
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('.reveal');
+  if (reduced || !('IntersectionObserver' in window)) {
+    items.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {rootMargin:'0px 0px -12% 0px', threshold:.08});
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var form = document.getElementById('contactForm'), status = document.getElementById('formStatus');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var d = new FormData(form);
+    var nombre = (d.get('nombre')||'').toString().trim();
+    var email  = (d.get('email')||'').toString().trim();
+    var msg    = (d.get('mensaje')||'').toString().trim();
+    if (!nombre || !email || !msg){
+      status.textContent = 'Faltan el nombre, el email o el mensaje. Complétalos y volvemos a intentarlo.';
+      return;
+    }
+    var cuerpo = [
+      'Nombre: ' + nombre,
+      'Empresa: ' + ((d.get('empresa')||'—')),
+      'Email: ' + email,
+      'Interés: ' + (d.get('interes')||'—'),
+      '',
+      msg
+    ].join('\n');
+    var href = 'mailto:hola@veluxagency.com?subject=' + encodeURIComponent('Consulta de ' + nombre) + '&body=' + encodeURIComponent(cuerpo);
+    status.innerHTML = 'Mensaje preparado. <a href="' + href + '">Ábrelo en tu correo</a> o escríbenos a hola@veluxagency.com.';
+    try { window.location.href = href; } catch (err) {}
+  });
+})();
+</script>
+</body>
+</html>
